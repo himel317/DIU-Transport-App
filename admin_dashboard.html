@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard PRO</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f5f7fa;
+  padding: 20px;
+}
+
+/* header */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: green;
+}
+
+.logout {
+  background: black;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* card */
+.card {
+  background: white;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+}
+
+.name {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.info {
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.status {
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+.pending { color: orange; }
+.approved { color: green; }
+.rejected { color: red; }
+
+button {
+  padding: 6px 12px;
+  margin: 5px 5px 0 0;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.approve { background: green; color: white; }
+.reject { background: red; color: white; }
+
+/* empty */
+.empty {
+  text-align: center;
+  margin-top: 50px;
+  color: gray;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <h2>Admin Dashboard 🧑‍💼</h2>
+  <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<div id="users"></div>
+
+<script>
+
+// 🔐 security check
+if(!localStorage.getItem("admin_id")){
+  window.location = "admin.html";
+}
+
+// load users
+fetch("api/get_users.php")
+.then(res => res.json())
+.then(data => {
+
+  let container = document.getElementById("users");
+  container.innerHTML = "";
+
+  if(data.length === 0){
+    container.innerHTML = "<div class='empty'>No pending users 🎉</div>";
+    return;
+  }
+
+  data.forEach(u => {
+
+    let statusClass = "";
+    if(u.status === "pending") statusClass = "pending";
+    if(u.status === "approved") statusClass = "approved";
+    if(u.status === "rejected") statusClass = "rejected";
+
+    container.innerHTML += `
+      <div class="card">
+        <div class="name">${u.name}</div>
+
+        <div class="info">🎓 ID: ${u.student_id}</div>
+        <div class="info">📧 ${u.email}</div>
+        <div class="info">📞 ${u.phone}</div>
+        <div class="info">📍 ${u.address}</div>
+
+        <div class="status ${statusClass}">
+          Status: ${u.status}
+        </div>
+
+        ${
+          u.status === "pending" ? `
+            <button class="approve" onclick="updateStatus(${u.id}, 'approved')">Approve</button>
+            <button class="reject" onclick="updateStatus(${u.id}, 'rejected')">Reject</button>
+          ` : `
+            <div style="margin-top:8px;">✔ Action Completed</div>
+          `
+        }
+
+      </div>
+    `;
+  });
+
+});
+
+// update status
+function updateStatus(id, status){
+
+  fetch("api/update_status.php", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: "id=" + id + "&status=" + status
+  })
+  .then(res => res.text())
+  .then(data => {
+    alert(data);
+    location.reload();
+  });
+
+}
+
+// logout
+function logout(){
+  localStorage.clear();
+  window.location = "admin.html";
+}
+
+</script>
+
+</body>
+</html>

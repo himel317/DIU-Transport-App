@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Login</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(135deg, #e8f5e9, #f5f5f5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* card */
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  width: 320px;
+  text-align: center;
+}
+
+h2 {
+  color: green;
+  margin-bottom: 20px;
+}
+
+/* input */
+.input-group {
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+label {
+  font-size: 13px;
+  color: #555;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-top: 4px;
+  outline: none;
+}
+
+input:focus {
+  border-color: green;
+}
+
+/* button */
+button {
+  width: 100%;
+  padding: 12px;
+  background: green;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+button:hover {
+  background: darkgreen;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Admin Login 🔐</h2>
+
+  <div class="input-group">
+    <label>Username</label>
+    <input type="text" id="username" placeholder="Enter username">
+  </div>
+
+  <div class="input-group">
+    <label>Admin ID</label>
+    <input type="text" id="admin_id" placeholder="Enter admin ID">
+  </div>
+
+  <div class="input-group">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Enter password">
+  </div>
+
+  <button onclick="login()">Login</button>
+</div>
+
+<script>
+
+function login(){
+
+  let username = document.getElementById("username").value;
+  let admin_id = document.getElementById("admin_id").value;
+  let password = document.getElementById("password").value;
+
+  fetch("api/admin_login.php", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: "username=" + username +
+          "&password=" + password +
+          "&admin_id=" + admin_id
+  })
+  .then(res => res.text())
+  .then(data => {
+
+    if(data.startsWith("success")){
+
+      let parts = data.split("|");
+
+      let id = parts[1];
+      let name = parts[2];
+
+      alert("Login Success ✅\nAdmin ID: " + id);
+
+      localStorage.setItem("admin_id", id);
+      localStorage.setItem("admin_name", name);
+
+      window.location = "admin_dashboard.html";
+
+    } else {
+      alert(data);
+    }
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
