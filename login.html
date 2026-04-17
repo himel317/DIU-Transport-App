@@ -2,321 +2,946 @@
 <html>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>DIU Transport Login</title>
 
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
-
 body {
-  font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg, #e8f5e9, #ffffff);
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background: radial-gradient(circle at top left, rgba(22,163,74,0.18), transparent 24%),
+              radial-gradient(circle at bottom right, rgba(45,212,191,0.18), transparent 22%),
+              linear-gradient(135deg, #f4fbf6 0%, #e6f7ee 48%, #f9fafb 100%);
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  padding: 24px;
 }
-
-/* container */
 .container {
-  background: white;
-  padding: 35px;
-  width: 360px;
-  border-radius: 18px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-  text-align: center;
+  width: 100%;
+  max-width: 430px;
+  background: rgba(255,255,255,0.96);
+  border-radius: 32px;
+  box-shadow: 0 30px 90px rgba(15, 79, 25, 0.12);
+  overflow: hidden;
   animation: fadeIn 0.6s ease;
+  border: 1px solid rgba(22,163,74,0.12);
 }
-
-@keyframes fadeIn {
-  from {opacity:0; transform:translateY(20px);}
-  to {opacity:1; transform:translateY(0);}
+.container::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 120px;
+  height: 120px;
+  background: rgba(22,163,74,0.08);
+  border-radius: 50%;
+  pointer-events: none;
 }
-
-h2 { 
-  color: green; 
-  margin-bottom: 20px;
+.header {
+  padding: 34px 32px 14px;
+  text-align: center;
 }
-
+.header h1 {
+  font-size: 36px;
+  letter-spacing: -0.04em;
+  color: #0f4d22;
+  margin-bottom: 10px;
+}
+.header p {
+  color: #4b5563;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 470px;
+  margin: 0 auto;
+}
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #eaf6ee;
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+  overflow: hidden;
+}
+.mode-switch button {
+  padding: 16px 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  color: #4f5b62;
+  transition: all 0.25s ease;
+  position: relative;
+}
+.mode-switch button.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0f9d58, #16a34a);
+  box-shadow: 0 18px 35px rgba(22,163,74,0.16);
+}
+.mode-switch button::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 999px;
+  transition: width 0.25s ease, left 0.25s ease;
+}
+.mode-switch button:hover::after {
+  width: 28px;
+  left: calc(50% - 14px);
+}
+.panel {
+  padding: 26px 32px 36px;
+}
 .input-group {
   text-align: left;
-  margin-bottom: 15px;
+  margin-bottom: 18px;
 }
-
 .input-group label {
+  display: block;
   font-size: 13px;
-  color: #555;
+  letter-spacing: 0.02em;
+  color: #556169;
+  margin-bottom: 8px;
+  text-transform: uppercase;
 }
-
 .input-group input {
   width: 100%;
-  padding: 11px;
-  margin-top: 5px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  transition: 0.3s;
+  padding: 15px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(125, 211, 121, 0.35);
+  background: rgba(245, 252, 245, 0.9);
+  outline: none;
+  transition: all 0.25s ease;
+  font-size: 15px;
+  color: #111827;
 }
-
+.input-group input::placeholder {
+  color: #94a3b8;
+}
 .input-group input:focus {
-  border-color: green;
-  box-shadow: 0 0 5px rgba(0,128,0,0.3);
+  border-color: #16a34a;
+  box-shadow: 0 0 0 8px rgba(22,163,74,0.1);
 }
-
 .password-box { position: relative; }
-
 .toggle {
   position: absolute;
-  right: 10px;
-  top: 36px;
+  right: 16px;
+  top: 46px;
   cursor: pointer;
-  font-size: 12px;
-  color: green;
+  font-size: 13px;
+  color: #16a34a;
+  font-weight: 700;
 }
-
 .remember {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   font-size: 13px;
-  margin-top: 5px;
+  margin-bottom: 12px;
+  color: #475569;
 }
-
-button {
+.remember input { margin-right: 10px; }
+button.primary {
   width: 100%;
-  padding: 12px;
-  background: green;
+  padding: 17px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
   color: white;
   border: none;
-  border-radius: 12px;
+  border-radius: 20px;
   cursor: pointer;
-  font-weight: bold;
-  margin-top: 12px;
-  transition: 0.3s;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  margin-top: 8px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 18px 35px rgba(22,163,74,0.22);
 }
-
-button:hover {
-  background: darkgreen;
-  transform: scale(1.02);
+button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 42px rgba(22,163,74,0.26);
 }
-
-.google-btn {
-  background: white;
-  color: black;
-  border: 1px solid #ddd;
+button.primary:active {
+  transform: translateY(0);
+}
+button.secondary {
+  width: 100%;
+  padding: 15px;
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid rgba(22,163,74,0.25);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  gap: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
-
-.google-btn img {
-  width: 18px;
+button.secondary:hover {
+  transform: translateY(-1px);
+  border-color: #16a34a;
+  box-shadow: 0 18px 32px rgba(22,163,74,0.12);
 }
-
-.google-btn:hover {
-  background: #f7f7f7;
-}
-
-.footer {
-  margin-top: 15px;
+button.secondary img { width: 20px; }
+.google-note {
+  margin-top: 12px;
   font-size: 13px;
+  color: #475569;
+  text-align: center;
 }
-
+.google-note strong {
+  color: #166534;
+}
+.switch-note {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #64748b;
+}
+.footer {
+  padding: 0 28px 26px;
+  font-size: 13px;
+  color: #475569;
+  text-align: center;
+}
 .footer a {
-  color: green;
+  color: #16a34a;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 700;
 }
-
-/* OTP MODAL */
+.google-note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+}
 #forgotBox {
-  display:none;
-  position:fixed;
-  top:0; left:0;
-  width:100%; height:100%;
-  background:rgba(0,0,0,0.5);
-  justify-content:center;
-  align-items:center;
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  z-index: 9999;
 }
-
+#forgotBox.show-modal {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
 .modal {
-  background:white;
-  padding:25px;
-  border-radius:15px;
-  width:320px;
-  text-align:center;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fafb 100%);
+  padding: 28px;
+  border-radius: 28px;
+  width: min(420px, 92%);
+  text-align: left;
+  box-shadow: 0 40px 90px rgba(15, 23, 42, 0.16);
+  border: 1px solid rgba(22,163,74,0.14);
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.modal-header .icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(22,163,74,0.12);
+  color: #16a34a;
+  font-size: 22px;
+}
+.modal-header h3 {
+  font-size: 20px;
+  margin: 0;
+  color: #0f4f24;
+}
+.modal-header p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #4b5563;
+  line-height: 1.6;
+}
+.modal-body {
+  display: grid;
+  gap: 14px;
+}
+.modal-body .input-group {
+  margin-bottom: 0;
+}
+.modal-body label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #4b5563;
+  margin-bottom: 6px;
+}
+.modal-body input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(148,163,184,0.35);
+  background: #ffffff;
+  font-size: 14px;
+  color: #0f172a;
+}
+.modal-body input:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 8px rgba(22,163,74,0.08);
+}
+.modal-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+.modal-actions button {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.modal-actions button.primary {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: white;
+}
+.modal-actions button.secondary {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid rgba(148,163,184,0.35);
+}
+.modal-actions button.danger {
+  background: #ef4444;
+  color: white;
+}
+.modal-actions button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(15,23,42,0.12);
+}
+.modal-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.progress-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(22,163,74,0.1);
+}
+.progress-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(22,163,74,0.1);
+  color: #4b5563;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+.progress-step.active {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: white;
+  box-shadow: 0 4px 12px rgba(22,163,74,0.3);
+}
+.progress-step.done {
+  background: #16a34a;
+  color: white;
+}
+.progress-step.done::after {
+  content: '✓';
+  font-size: 18px;
+}
+.progress-connector {
+  flex: 1;
+  height: 2px;
+  background: rgba(22,163,74,0.15);
+}
+.progress-connector.active {
+  background: linear-gradient(to right, #16a34a, #22c55e);
+}
+.step-content {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+.step-content.active {
+  display: block;
+}
+.step-info {
+  background: rgba(22,163,74,0.05);
+  border-left: 4px solid #16a34a;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #4b5563;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+.loading-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 3px solid rgba(22,163,74,0.2);
+  border-top-color: #16a34a;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
-.modal input {
-  width:100%;
-  padding:10px;
-  margin:6px 0;
-  border-radius:8px;
-  border:1px solid #ccc;
+.hidden { display:none; }
+
+@keyframes fadeIn { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
+
+@media (max-width: 768px) {
+  body { padding: 16px; }
+  .container { border-radius: 20px; }
 }
+html.dark body, body.dark { background: #0f172a !important; color: white !important; }
+html.dark .container, body.dark .container { background: #1e293b !important; border-color: #334155 !important; }
+html.dark .header h1, body.dark .header h1, html.dark .input-group label, body.dark .input-group label { color: #f8fafc !important; }
+html.dark .header p, body.dark .header p { color: #94a3b8 !important; }
+html.dark .input-group input, body.dark .input-group input { background: #0f172a !important; color: white !important; border-color: #475569 !important; }
+html.dark .mode-switch, body.dark .mode-switch { background: #334155; box-shadow: none; }
+html.dark .mode-switch button, body.dark .mode-switch button { color: #cbd5e1; }
+html.dark .mode-switch button.active, body.dark .mode-switch button.active { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; }
+html.dark button.secondary, body.dark button.secondary { background: #0f172a !important; color: white !important; border-color: #475569 !important; }
+html.dark .modal, body.dark .modal { background: #1e293b !important; border-color: #334155 !important; color: white; }
+html.dark .modal-header h3, body.dark .modal-header h3 { color: #f8fafc !important; }
+html.dark .modal-body input, body.dark .modal-body input { background: #0f172a !important; color: white !important; border-color: #475569 !important; }
+html.dark .modal-actions button.secondary, body.dark .modal-actions button.secondary { background: #0f172a !important; color: white !important; border-color: #475569 !important; }
+html.dark .step-info, body.dark .step-info { background: #0f172a !important; color: #cbd5e1 !important; border-color: #16a34a !important; }
+html.dark .google-note, body.dark .google-note, html.dark .footer, body.dark .footer { color: #94a3b8 !important; }
+html.dark .remember, body.dark .remember { color: #cbd5e1 !important; }
 </style>
+
+<script>
+let savedTheme = localStorage.getItem("theme") || "light";
+if(savedTheme === "dark"){
+  document.documentElement.classList.add("dark");
+  window.addEventListener('DOMContentLoaded', () => {
+    document.body.classList.add("dark");
+  });
+}
+
+if(localStorage.getItem("admin_id")){
+  window.location = "admin_dashboard.html";
+} else if(localStorage.getItem("user_id")){
+  window.location = "dashboard.html";
+}
+
+history.pushState(null, null, location.href);
+window.onpopstate = function () {
+  history.pushState(null, null, location.href);
+};
+</script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#16a34a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 
 <body>
-
 <div class="container">
-  <h2>🔐 DIU Transport Login</h2>
+  <div class="header">
+    <h1>Welcome to DIU Transport</h1>
+    <p>Secure portal for students and admins. Sign in once, stay connected until you choose to log out.</p>
+  </div>
 
-  <form id="loginForm">
+  <div class="mode-switch">
+    <button id="userTab" class="active" onclick="switchMode('user')">Student Access</button>
+    <button id="adminTab" onclick="switchMode('admin')">Admin Access</button>
+  </div>
+
+  <div class="panel" id="userPanel">
+    <form id="loginForm">
+      <div class="input-group">
+        <label>Student ID or Email</label>
+        <input type="text" name="student_id" placeholder="ID or Email" required>
+      </div>
+
+      <div class="input-group password-box">
+        <label>Password</label>
+        <input type="password" name="password" id="userPassword" placeholder="Enter password" required>
+        <span class="toggle" onclick="togglePassword('userPassword')">Show</span>
+      </div>
+
+      <div class="remember">
+        <label><input type="checkbox" id="rememberUser"> Keep me signed in</label>
+        <span style="color:#16a34a; cursor:pointer; font-size:13px; font-weight:700;" onclick="openForgot()">Forgot?</span>
+      </div>
+
+      <button type="submit" class="primary">Login as Student</button>
+    </form>
+
+    <button type="button" class="secondary" onclick="googleLogin()">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google">
+      Continue with Google
+    </button>
+    <div class="google-note">Use your official DIU Google account: <strong>@diu.edu.bd</strong></div>
+  </div>
+
+  <div class="panel hidden" id="adminPanel">
+    <div class="input-group">
+      <label>Admin Username</label>
+      <input type="text" id="admin_username" placeholder="Enter admin username">
+    </div>
 
     <div class="input-group">
-      <label>Student ID or Email</label>
-      <input type="text" name="student_id" placeholder="ID or Email" required>
+      <label>Admin ID</label>
+      <input type="text" id="admin_admin_id" placeholder="Enter admin ID">
     </div>
 
     <div class="input-group password-box">
       <label>Password</label>
-      <input type="password" name="password" id="password" required>
-      <span class="toggle" onclick="togglePassword()">Show</span>
+      <input type="password" id="adminPassword" placeholder="Enter password">
+      <span class="toggle" onclick="togglePassword('adminPassword')">Show</span>
     </div>
 
-    <div class="remember">
-      <label><input type="checkbox"> Remember me</label>
-      <span style="color:green; cursor:pointer;" onclick="openForgot()">Forgot?</span>
-    </div>
-
-    <button type="submit">Login</button>
-
-    <button type="button" class="google-btn" onclick="googleLogin()">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg">
-      Continue with Google
-    </button>
-
-  </form>
-
-  <div class="footer">
-    Don't have account? <a href="register.html">Sign Up</a>
+    <button type="button" class="primary" onclick="adminLogin()">Login as Admin</button>
   </div>
 
+  <div class="footer">
+    Don't have an account? <a href="register.html">Sign Up</a>
+  </div>
 </div>
 
-<!-- OTP MODAL -->
 <div id="forgotBox">
-  <div class="modal">
-    <h3>🔐 Reset Password</h3>
+  <div class="modal" style="max-width: 480px;">
+    <div class="modal-header">
+      <div class="icon">🔐</div>
+      <div>
+        <h3>Secure Password Reset</h3>
+        <p>Follow 3 simple steps to regain access to your account safely.</p>
+      </div>
+    </div>
 
-    <input id="email" placeholder="DIU Email">
-    <button onclick="sendOTP()">Send OTP</button>
+    <div class="progress-bar">
+      <div class="progress-step active" id="step1Indicator">1</div>
+      <div class="progress-connector" id="connector1"></div>
+      <div class="progress-step" id="step2Indicator">2</div>
+      <div class="progress-connector" id="connector2"></div>
+      <div class="progress-step" id="step3Indicator">3</div>
+    </div>
 
-    <!-- ✅ ADD 1: RESEND -->
-    <button onclick="sendOTP()" style="background:#555;">Resend OTP</button>
+    <!-- Step 1: Email -->
+    <div class="step-content active" id="step1">
+      <div class="step-info">📧 Enter the email address associated with your DIU account. We'll send you a one-time passcode.</div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label>Official DIU Email</label>
+          <input id="email" placeholder="your.name@diu.edu.bd" type="email">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="primary" onclick="forgotPassword_step1()" id="btn_step1">Send OTP Code</button>
+        <button class="secondary" onclick="closeForgot()">Cancel</button>
+      </div>
+    </div>
 
-    <input id="otp" placeholder="Enter OTP">
-    <button onclick="verifyOTP()">Verify OTP</button>
+    <!-- Step 2: OTP Verification -->
+    <div class="step-content" id="step2">
+      <div class="step-info">✉️ We've sent a 6-digit code to your email. Check your inbox and enter it below. Code expires in 10 minutes.</div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label>Enter OTP Code</label>
+          <input id="otp" placeholder="000000" maxlength="6">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="primary" onclick="forgotPassword_step2()" id="btn_step2">Verify Code</button>
+        <button class="secondary" onclick="forgotPassword_resendOTP()">Resend Code</button>
+        <button class="secondary" onclick="forgotPassword_back()">← Back</button>
+      </div>
+    </div>
 
-    <input id="newPass" placeholder="New Password">
-    <button onclick="updatePass()">Update Password</button>
-
-    <button onclick="closeForgot()" style="background:red;">Close</button>
+    <!-- Step 3: New Password -->
+    <div class="step-content" id="step3">
+      <div class="step-info">🔑 Create a strong new password for your account. Use a mix of letters, numbers, and symbols.</div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label>New Password</label>
+          <input id="newPass" type="password" placeholder="Min 8 characters">
+        </div>
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <input id="confirmPass" type="password" placeholder="Re-enter password">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="primary" onclick="forgotPassword_step3()" id="btn_step3">Update Password</button>
+        <button class="secondary" onclick="forgotPassword_back()">← Back</button>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
+console.log('✅ Login page script loaded');
 
-function togglePassword(){
-  let pass = document.getElementById("password");
-  pass.type = pass.type === "password" ? "text" : "password";
+// 🔥 Global variables for forgot password flow
+let forgotStep = 1;
+let forgotEmail = '';
+
+// Check if elements exist
+window.addEventListener('load', function() {
+  console.log('✅ Page fully loaded');
+  let box = document.getElementById('forgotBox');
+  console.log('forgotBox element exists?', !!box);
+  if(box) {
+    console.log('forgotBox classes:', box.className);
+    console.log('forgotBox display style:', window.getComputedStyle(box).display);
+  }
+});
+
+function switchMode(mode){
+  document.getElementById('userPanel').classList.toggle('hidden', mode !== 'user');
+  document.getElementById('adminPanel').classList.toggle('hidden', mode !== 'admin');
+  document.getElementById('userTab').classList.toggle('active', mode === 'user');
+  document.getElementById('adminTab').classList.toggle('active', mode === 'admin');
 }
 
-document.getElementById("loginForm").onsubmit = function(e){
+function togglePassword(fieldId){
+  let pass = document.getElementById(fieldId);
+  pass.type = pass.type === 'password' ? 'text' : 'password';
+}
+
+document.getElementById('loginForm').onsubmit = function(e){
   e.preventDefault();
+  let form = this;
+  let formData = new FormData(form);
 
-  let formData = new FormData(this);
-
-  fetch("api/login.php", {
-    method: "POST",
+  fetch('api/login.php', {
+    method: 'POST',
     body: formData
   })
   .then(res => res.text())
   .then(data => {
+    if(data.startsWith('success')){
+      let parts = data.split('|');
+      let id = parts[1];
+      let name = parts[2];
+      let student_id = parts[3];
+      let email = parts[4];
 
-    if(data.startsWith("success")){
-      let parts = data.split("|");
+      localStorage.setItem('user_id', id);
+      localStorage.setItem('user_name', name);
+      localStorage.setItem('student_id', student_id);
+      localStorage.setItem('email', email);
+      localStorage.setItem('login_type', 'user');
+      localStorage.setItem('logged_in', 'true');
 
-      localStorage.setItem("user_name", parts[1]);
-      localStorage.setItem("student_id", parts[2]);
-      localStorage.setItem("email", parts[3]);
-
-      window.location = "dashboard.html";
-
+      window.location = 'dashboard.html';
     } else {
       alert(data);
     }
-
-  });
-}
-
-// OTP MODAL
-function openForgot(){
-  document.getElementById("forgotBox").style.display="flex";
-}
-
-function closeForgot(){
-  document.getElementById("forgotBox").style.display="none";
-}
-
-function sendOTP(){
-  let email = document.getElementById("email").value;
-
-  fetch("api/send_otp.php", {
-    method:"POST",
-    headers:{"Content-Type":"application/x-www-form-urlencoded"},
-    body:"email="+email
   })
-  .then(r=>r.text())
-  .then(alert);
-}
+  .catch(() => alert('Server error. Please try again.'));
+};
 
-/* ✅ ADD 2: VERIFY CONTROL */
-let verified = false;
+function adminLogin(){
+  let username = document.getElementById('admin_username').value.trim();
+  let admin_id = document.getElementById('admin_admin_id').value.trim();
+  let password = document.getElementById('adminPassword').value.trim();
 
-function verifyOTP(){
-  let email = document.getElementById("email").value;
-  let otp = document.getElementById("otp").value;
-
-  fetch("api/verify_otp.php", {
-    method:"POST",
-    headers:{"Content-Type":"application/x-www-form-urlencoded"},
-    body:"email="+email+"&otp="+otp
-  })
-  .then(r=>r.text())
-  .then(d=>{
-    if(d==="verified"){
-      verified=true;
-      alert("OTP Verified ✅");
-    } else alert(d);
-  });
-}
-
-function updatePass(){
-
-  if(!verified){
-    alert("Verify OTP first ❌");
+  if(!username || !admin_id || !password){
+    alert('All fields required.');
     return;
   }
 
-  let email = document.getElementById("email").value;
-  let pass = document.getElementById("newPass").value;
+  let formData = new FormData();
+  formData.append('username', username);
+  formData.append('admin_id', admin_id);
+  formData.append('password', password);
 
-  fetch("api/reset_password.php", {
-    method:"POST",
-    headers:{"Content-Type":"application/x-www-form-urlencoded"},
-    body:"email="+email+"&password="+pass
+  fetch('api/admin_login.php', {
+    method: 'POST',
+    body: formData
   })
-  .then(r=>r.text())
-  .then(alert);
+  .then(res => res.text())
+  .then(data => {
+    if(data.startsWith('success')){
+      let parts = data.split('|');
+      let id = parts[1];
+      let name = parts[2];
+
+      localStorage.setItem('admin_id', id);
+      localStorage.setItem('admin_name', name);
+      localStorage.setItem('login_type', 'admin');
+      localStorage.setItem('logged_in', 'true');
+
+      window.location = 'admin_dashboard.html';
+    } else {
+      alert(data);
+    }
+  })
+  .catch(() => alert('Server error. Please try again.'));
 }
 
+function openForgot(){
+  console.log('❗ Forgot button clicked - starting modal');
+  try {
+    // Reset state
+    forgotStep = 1;
+    forgotEmail = '';
+    console.log('✅ State reset');
+    
+    // Show step 1
+    showForgotStep(1);
+    console.log('✅ Step 1 displayed');
+    
+    // Show modal box
+    let box = document.getElementById('forgotBox');
+    if(box) {
+      console.log('✅ forgotBox found, making visible');
+      box.style.setProperty('display', 'flex', 'important');
+      box.style.setProperty('justify-content', 'center', 'important');
+      box.style.setProperty('align-items', 'center', 'important');
+      console.log('✅ Modal should now be visible');
+    } else {
+      console.error('❌ forgotBox element NOT found!');
+    }
+  } catch(e) {
+    console.error('❌ Error in openForgot:', e.message, e);
+  }
+}
+
+function closeForgot(){
+  let box = document.getElementById('forgotBox');
+  if(box) {
+    box.style.cssText = 'display: none !important;';
+  }
+  let email = document.getElementById('email');
+  let otp = document.getElementById('otp');
+  let newPass = document.getElementById('newPass');
+  let confirmPass = document.getElementById('confirmPass');
+  
+  if(email) email.value = '';
+  if(otp) otp.value = '';
+  if(newPass) newPass.value = '';
+  if(confirmPass) confirmPass.value = '';
+}
+
+function showForgotStep(step){
+  try {
+    forgotStep = step;
+    console.log('Showing forgot step:', step);
+    
+    let contentEl = document.getElementById('step' + step);
+    if(!contentEl) {
+      console.error('Step content not found: step' + step);
+      return;
+    }
+    
+    document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+    document.getElementById('step' + step).classList.add('active');
+    
+    for(let i = 1; i <= 3; i++){
+      let indicatorEl = document.getElementById('step' + i + 'Indicator');
+      if(!indicatorEl) {
+        console.warn('Indicator not found: step' + i + 'Indicator');
+        continue;
+      }
+      
+      if(i < step){
+        indicatorEl.classList.add('done');
+        indicatorEl.classList.remove('active');
+      } else if(i == step){
+        indicatorEl.classList.add('active');
+        indicatorEl.classList.remove('done');
+      } else {
+        indicatorEl.classList.remove('active');
+        indicatorEl.classList.remove('done');
+      }
+      
+      let connectorEl = document.getElementById('connector' + i);
+      if(connectorEl) {
+        if(i < step){
+          connectorEl.classList.add('active');
+        } else {
+          connectorEl.classList.remove('active');
+        }
+      }
+    }
+    console.log('Step display completed');
+  } catch(e) {
+    console.error('Error in showForgotStep:', e);
+  }
+}
+
+function forgotPassword_step1(){
+  let email = document.getElementById('email').value.trim();
+  
+  if(!email){
+    alert('Please enter your email address.');
+    return;
+  }
+  if(!email.endsWith('@diu.edu.bd')){
+    alert('Please use your official DIU email.');
+    return;
+  }
+  
+  let btn = document.getElementById('btn_step1');
+  btn.innerHTML = '<span class="loading-spinner"></span> Sending...';
+  btn.disabled = true;
+  
+  fetch('api/send_otp.php', {
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:'email=' + encodeURIComponent(email)
+  })
+  .then(r=>r.text())
+  .then(data=>{
+    btn.innerHTML = 'Send OTP Code';
+    btn.disabled = false;
+    
+    if(data.includes('sent') || data.includes('success')){
+      forgotEmail = email;
+      showForgotStep(2);
+    } else {
+      alert(data);
+    }
+  })
+  .catch(err=>{
+    btn.innerHTML = 'Send OTP Code';
+    btn.disabled = false;
+    alert('Error sending OTP. Please try again.');
+  });
+}
+
+function forgotPassword_step2(){
+  let otp = document.getElementById('otp').value.trim();
+  
+  if(!otp || otp.length < 6){
+    alert('Please enter the 6-digit code.');
+    return;
+  }
+  
+  let btn = document.getElementById('btn_step2');
+  btn.innerHTML = '<span class="loading-spinner"></span> Verifying...';
+  btn.disabled = true;
+  
+  fetch('api/verify_otp.php', {
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:'email=' + encodeURIComponent(forgotEmail) + '&otp=' + encodeURIComponent(otp)
+  })
+  .then(r=>r.text())
+  .then(data=>{
+    btn.innerHTML = 'Verify Code';
+    btn.disabled = false;
+    
+    if(data === 'verified' || data.includes('verified')){
+      showForgotStep(3);
+    } else {
+      alert(data);
+    }
+  })
+  .catch(err=>{
+    btn.innerHTML = 'Verify Code';
+    btn.disabled = false;
+    alert('Error verifying OTP. Please try again.');
+  });
+}
+
+function forgotPassword_step3(){
+  let pass = document.getElementById('newPass').value;
+  let confirmPass = document.getElementById('confirmPass').value;
+  
+  if(!pass){
+    alert('Please enter a new password.');
+    return;
+  }
+  if(pass.length < 8){
+    alert('Password must be at least 8 characters.');
+    return;
+  }
+  if(pass !== confirmPass){
+    alert('Passwords do not match.');
+    return;
+  }
+  
+  let btn = document.getElementById('btn_step3');
+  btn.innerHTML = '<span class="loading-spinner"></span> Updating...';
+  btn.disabled = true;
+  
+  fetch('api/reset_password.php', {
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:'email=' + encodeURIComponent(forgotEmail) + '&password=' + encodeURIComponent(pass)
+  })
+  .then(r=>r.text())
+  .then(data=>{
+    btn.innerHTML = 'Update Password';
+    btn.disabled = false;
+    
+    if(data.includes('success') || data.includes('updated')){
+      alert('Password reset successfully! Please login with your new password.');
+      closeForgot();
+    } else {
+      alert(data);
+    }
+  })
+  .catch(err=>{
+    btn.innerHTML = 'Update Password';
+    btn.disabled = false;
+    alert('Error resetting password. Please try again.');
+  });
+}
+
+function forgotPassword_resendOTP(){
+  document.getElementById('btn_step2').innerHTML = '<span class="loading-spinner"></span> Resending...';
+  
+  fetch('api/send_otp.php', {
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:'email=' + encodeURIComponent(forgotEmail)
+  })
+  .then(r=>r.text())
+  .then(data=>{
+    alert((data.includes('sent') || data.includes('success')) ? 'OTP resent!' : data);
+    document.getElementById('btn_step2').innerHTML = 'Verify Code';
+  })
+  .catch(()=>{
+    alert('Error resending OTP.');
+    document.getElementById('btn_step2').innerHTML = 'Verify Code';
+  });
+}
+
+function forgotPassword_back(){
+  if(forgotStep === 3){
+    showForgotStep(2);
+  } else if(forgotStep === 2){
+    showForgotStep(1);
+  }
+}
 </script>
 
-<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyCYb3Wk2v_AJSJp6SJvvgEborwYi5ucz5w",
@@ -326,34 +951,77 @@ const firebaseConfig = {
   messagingSenderId: "988780433031",
   appId: "1:988780433031:web:5cdcca1c94cfb2ad9af222"
 };
-
 firebase.initializeApp(firebaseConfig);
-
 function googleLogin(){
   let provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ hd: 'diu.edu.bd', prompt: 'select_account' });
 
   firebase.auth().signInWithPopup(provider)
   .then(result => {
-
     let email = result.user.email;
 
-    fetch("api/google_login.php", {
-      method: "POST",
-      headers: { "Content-Type":"application/x-www-form-urlencoded" },
-      body: "email=" + email
+    if(!email.endsWith('@diu.edu.bd')){
+      alert('Please sign in with your official DIU Google account.');
+      firebase.auth().signOut();
+      return;
+    }
+
+    fetch('api/google_login.php', {
+      method: 'POST',
+      headers: { 'Content-Type':'application/x-www-form-urlencoded' },
+      body: 'email=' + encodeURIComponent(email)
     })
     .then(res => res.text())
     .then(data => {
-      if(data.startsWith("success")){
-        window.location = "dashboard.html";
+      if(data.startsWith('success')){
+        let parts = data.split('|');
+        let id = parts[1];
+        let name = parts[2];
+        let student_id = parts[3];
+        let email = parts[4];
+
+        localStorage.setItem('user_id', id);
+        localStorage.setItem('user_name', name);
+        localStorage.setItem('student_id', student_id);
+        localStorage.setItem('email', email);
+        localStorage.setItem('login_type', 'user');
+        localStorage.setItem('logged_in', 'true');
+
+        window.location = 'dashboard.html';
       } else {
         alert(data);
       }
-    });
-
+    })
+    .catch(() => alert('Google login failed. Please try again.'));
+  })
+  .catch(err => {
+    console.log(err);
+    alert('Google sign-in cancelled or blocked.');
   });
 }
 </script>
 
+<script src="swipe-back.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+    let forms = document.querySelectorAll('input[name="student_id"]');
+    forms.forEach(input => {
+        input.setAttribute('maxlength', '11');
+        input.addEventListener('input', function(e) {
+            let val = e.target.value;
+            // Only auto-format if it looks like a number ID (not an email starting with a letter)
+            if (/^\d/.test(val) || val === '') {
+                let cleanVal = val.replace(/\D/g, '');
+                let newStr = '';
+                if(cleanVal.length > 0) newStr += cleanVal.substring(0, 3);
+                if(cleanVal.length > 3) newStr += '-' + cleanVal.substring(3, 5);
+                if(cleanVal.length > 5) newStr += '-' + cleanVal.substring(5, 9);
+                e.target.value = newStr;
+            }
+        });
+    });
+});
+</script>
 </body>
 </html>
+

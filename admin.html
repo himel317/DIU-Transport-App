@@ -2,6 +2,10 @@
 <html>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Admin Login</title>
 
 <style>
@@ -14,13 +18,13 @@ body {
   height: 100vh;
 }
 
-/* card */
 .box {
   background: white;
   padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-  width: 320px;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  max-width: 700px;
   text-align: center;
 }
 
@@ -69,7 +73,23 @@ button {
 button:hover {
   background: darkgreen;
 }
+/* Responsive adjustments for all devices */
+@media (max-width: 768px) {
+  body { display:block !important; height:auto !important; padding:0 !important; margin:0 !important; }
+  .box { width:100% !important; min-height:100vh !important; border-radius:0 !important; box-shadow:none !important; margin:0 !important; }
+}
 </style>
+
+<script>
+let savedTheme = localStorage.getItem("theme") || "light";
+if(savedTheme === "dark"){
+  document.documentElement.classList.add("dark");
+}
+</script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#16a34a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 
 <body>
@@ -103,17 +123,26 @@ function login(){
   let admin_id = document.getElementById("admin_id").value;
   let password = document.getElementById("password").value;
 
+  // 🔥 NEW: empty check
+  if(!username || !admin_id || !password){
+    alert("All fields required ❌");
+    return;
+  }
+
   fetch("api/admin_login.php", {
     method: "POST",
     headers: {
       "Content-Type": "application/x-www-form-urlencoded"
     },
-    body: "username=" + username +
-          "&password=" + password +
-          "&admin_id=" + admin_id
+    // 🔥 FIX: encoding (IMPORTANT)
+    body: "username=" + encodeURIComponent(username) +
+          "&password=" + encodeURIComponent(password) +
+          "&admin_id=" + encodeURIComponent(admin_id)
   })
   .then(res => res.text())
   .then(data => {
+
+    console.log("Response:", data); // 🔍 debug
 
     if(data.startsWith("success")){
 
@@ -124,20 +153,34 @@ function login(){
 
       alert("Login Success ✅\nAdmin ID: " + id);
 
+      // 🔥 store admin info
       localStorage.setItem("admin_id", id);
       localStorage.setItem("admin_name", name);
 
+      // 🔥 redirect
       window.location = "admin_dashboard.html";
 
     } else {
       alert(data);
     }
 
+  })
+  .catch(err => {
+    alert("Server error ❌");
+    console.log(err);
   });
 
 }
 
+// 🔥 EXTRA: Enter key login support (NEW)
+document.addEventListener("keypress", function(e){
+  if(e.key === "Enter"){
+    login();
+  }
+});
+
 </script>
 
+<script src="swipe-back.js"></script>
 </body>
 </html>

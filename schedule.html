@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DIU Transport Schedule</title>
+
+<style>
+body { font-family: Arial; background:#f5f5f5; padding:20px; }
+
+/* 🔥 TOP SWITCH */
+.top-switch{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.top-switch button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ddd;
+  cursor:pointer;
+}
+
+.top-switch .active{
+  background:green;
+  color:white;
+}
+
+/* page */
+.page{ display:none; }
+.page.active{ display:block; }
+
+/* ===== তোমার student design same ===== */
+h2 { color: green; }
+
+input {
+  width:320px;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  margin-bottom:10px;
+}
+
+.toggle-box { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.switch { position:relative; width:50px; height:25px; }
+.switch input { opacity:0; }
+.slider {
+  position:absolute;
+  background:#ccc;
+  border-radius:25px;
+  top:0; left:0; right:0; bottom:0;
+}
+.slider:before {
+  content:"";
+  position:absolute;
+  height:19px; width:19px;
+  left:3px; bottom:3px;
+  background:white;
+  border-radius:50%;
+  transition:.3s;
+}
+input:checked + .slider { background:green; }
+input:checked + .slider:before { transform:translateX(24px); }
+
+.filters button, .direction button {
+  padding:8px 14px;
+  margin:5px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#ddd;
+}
+
+.filters button.active,
+.direction button.active {
+  background: green !important;
+  color: white !important;
+}
+
+.filters button:hover,
+.direction button:hover {
+  background:#bbb;
+}
+
+.card {
+  background:white;
+  padding:15px;
+  margin-bottom:12px;
+  border-radius:12px;
+  box-shadow:0 0 6px rgba(0,0,0,0.1);
+}
+.reminder-card {
+  background:#fff3cd;
+  border:2px solid orange;
+}
+
+.route { font-size:18px; font-weight:bold; }
+.badge { padding:3px 8px; border-radius:6px; font-size:12px; margin-left:10px; }
+
+.next { background:#ffeb3b; padding:5px; margin-top:5px; border-radius:5px; }
+.suggest { font-size:13px; color:#555; margin-top:5px; }
+
+button {
+  margin-top:5px;
+  padding:5px 10px;
+  border-radius:5px;
+  border:none;
+  cursor:pointer;
+}
+/* Responsive adjustments for all devices */
+@media (max-width: 768px) {
+  input { width:100% !important; box-sizing:border-box !important; }
+  .top-switch button { padding: 8px 12px !important; }
+  .filters button, .direction button { padding: 6px 10px !important; margin: 3px !important; }
+}
+html.dark body, body.dark { background: #0f172a !important; color: white !important; }
+html.dark h2, body.dark h2 { color: #22c55e !important; }
+html.dark .top-switch button, body.dark .top-switch button { background: #334155 !important; color: #cbd5e1 !important; }
+html.dark .top-switch .active, body.dark .top-switch .active { background: #22c55e !important; color: white !important; }
+html.dark .filters button, body.dark .filters button, html.dark .direction button, body.dark .direction button { background: #334155 !important; color: #cbd5e1 !important; }
+html.dark .filters button.active, body.dark .filters button.active, html.dark .direction button.active, body.dark .direction button.active { background: #22c55e !important; color: white !important; }
+html.dark input, body.dark input { background: #1e293b !important; color: white !important; border-color: #475569 !important; }
+html.dark .card, body.dark .card { background: #1e293b !important; border-color: #334155 !important; box-shadow: none !important; color: #f8fafc !important;}
+html.dark .reminder-card, body.dark .reminder-card { background: #451a03 !important; border-color: #d97706 !important; }
+html.dark .suggest, body.dark .suggest { color: #94a3b8 !important; }
+html.dark button, body.dark button { background: #3b82f6 !important; color: #fff !important; }
+html.dark .reminder-card button, body.dark .reminder-card button { background: #ea580c !important; }
+html.dark .badge, body.dark .badge { color: #0f172a !important; font-weight: 800; border: 1px solid rgba(0,0,0,0.3); }
+</style>
+<script>
+let savedTheme = localStorage.getItem("theme") || "light";
+if(savedTheme === "dark"){
+  document.documentElement.classList.add("dark");
+  window.addEventListener('DOMContentLoaded', () => {
+    document.body.classList.add("dark");
+  });
+}
+</script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#16a34a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+
+<body>
+
+<!-- 🔥 SWITCH -->
+<div class="top-switch">
+  <button class="active" onclick="showPage('student')" id="btnStudent">Student</button>
+  <button onclick="showPage('faculty')" id="btnFaculty">Faculty</button>
+</div>
+
+<!-- ================= STUDENT ================= -->
+<div id="studentPage" class="page active">
+
+<h2>DIU Transport Smart System 🚍</h2>
+
+<input type="text" id="search" placeholder="Search place..." onkeyup="applyFilter()">
+
+<!-- 🔔 TOGGLE -->
+<div class="toggle-box">
+  <span>🔔 Notifications</span>
+  <label class="switch">
+    <input type="checkbox" id="notifyToggle" checked>
+    <span class="slider"></span>
+  </label>
+</div>
+
+<!-- direction -->
+<div class="direction">
+  <button onclick="setDirection('to')" class="active" id="btnTo">To DSC</button>
+  <button onclick="setDirection('from')" id="btnFrom">From DSC</button>
+</div>
+
+<!-- filter -->
+<div class="filters">
+  <button onclick="setFilter('All')" class="active">All</button>
+  <button onclick="setFilter('Regular')">Regular</button>
+  <button onclick="setFilter('Friday')">Friday</button>
+  <button onclick="setFilter('Shuttle')">Shuttle</button>
+</div>
+
+<div id="data"></div>
+
+</div>
+
+<!-- ================= FACULTY ================= -->
+<div id="facultyPage" class="page">
+
+<h2>Faculty Schedule 🎓</h2>
+
+<div id="facultyData"></div>
+
+</div>
+
+<script>
+
+
+// 🔥 SWITCH
+function showPage(type){
+
+  document.getElementById("studentPage").classList.remove("active");
+  document.getElementById("facultyPage").classList.remove("active");
+
+  document.getElementById("btnStudent").classList.remove("active");
+  document.getElementById("btnFaculty").classList.remove("active");
+
+  if(type==="student"){
+    studentPage.classList.add("active");
+    btnStudent.classList.add("active");
+  }else{
+    facultyPage.classList.add("active");
+    btnFaculty.classList.add("active");
+    loadFaculty();
+  }
+}
+
+
+// ================= STUDENT CODE (UNCHANGED) =================
+
+// notification permission
+if ("Notification" in window) {
+  Notification.requestPermission();
+}
+
+let allData = [];
+let currentFilter = "All";
+let direction = "to";
+
+// storage
+function getReminders(){
+  return JSON.parse(localStorage.getItem("reminders") || "[]");
+}
+function saveReminders(r){
+  localStorage.setItem("reminders", JSON.stringify(r));
+}
+
+// fetch
+fetch("api/routes.php")
+.then(res => res.json())
+.then(data => {
+  allData = data;
+  showData(data);
+});
+
+// time convert
+function convertTime(t){
+  let [time, p] = t.split(" ");
+  let [h,m] = time.split(":");
+  if(p==="PM" && h!=12) h=parseInt(h)+12;
+  if(p==="AM" && h==12) h=0;
+  return h*60 + parseInt(m);
+}
+
+function getNow(){
+  let d = new Date();
+  return d.getHours()*60 + d.getMinutes();
+}
+
+// reminder notification
+function startNotificationLoop(time, date){
+
+  let target = new Date(date + " " + time);
+
+  let check = setInterval(()=>{
+
+    let now = new Date();
+    let diff = (target - now)/60000;
+
+    if(diff <= 30 && diff > 0){
+
+      if(document.getElementById("notifyToggle").checked &&
+         Notification.permission === "granted"){
+        new Notification("🚌 Bus Reminder", {
+          body: "Bus at " + time
+        });
+      }
+
+    }
+
+    if(diff <= 0){
+      clearInterval(check);
+    }
+
+  }, 10 * 60 * 1000);
+}
+
+// set reminder
+function setReminder(route,time){
+  let date = prompt("Enter date (YYYY-MM-DD)");
+  if(!date) return;
+
+  let r = getReminders();
+  r.push({route,time,date});
+  saveReminders(r);
+
+  startNotificationLoop(time,date);
+
+  alert("Reminder set 🔔");
+  applyFilter();
+}
+
+// edit
+function editReminder(index){
+  let newDate = prompt("New date (YYYY-MM-DD)");
+  if(!newDate) return;
+
+  let r = getReminders();
+  r[index].date = newDate;
+  saveReminders(r);
+
+  startNotificationLoop(r[index].time,newDate);
+
+  applyFilter();
+}
+
+// delete
+function deleteReminder(index){
+  let r = getReminders();
+  r.splice(index,1);
+  saveReminders(r);
+  applyFilter();
+}
+
+// show data
+function showData(data){
+
+  let container = document.getElementById("data");
+  container.innerHTML = "";
+
+  let reminders = getReminders();
+  let now = getNow();
+  let search = document.getElementById("search").value.toLowerCase();
+
+  // reminder top
+  reminders.forEach((r,i)=>{
+    container.innerHTML += `
+    <div class="card reminder-card">
+      <b>🔔 Reminder Active</b><br>
+      ${r.route}<br>
+      🕒 ${r.time}<br>
+      📅 ${r.date}<br>
+
+      <button onclick="editReminder(${i})">✏ Edit</button>
+      <button onclick="deleteReminder(${i})">❌ Delete</button>
+    </div>
+    `;
+  });
+
+  // normal routes
+  data.forEach(r=>{
+
+    let time = direction==="to" ? r.start_time : r.departure_time;
+    let tVal = convertTime(time);
+
+    let next = tVal >= now ? "Next Bus 🚀" : "";
+
+    let suggest="";
+    if(search && r.details.toLowerCase().includes(search)){
+      suggest="📍 Nearest pickup";
+    }
+
+    let color="#eee";
+    if(r.day==="Regular") color="#d4edda";
+    if(r.day==="Friday") color="#fff3cd";
+    if(r.day==="Shuttle") color="#cce5ff";
+
+    container.innerHTML += `
+    <div class="card">
+      <div class="route">
+        ${r.route_name}
+        <span class="badge" style="background:${color}">
+          ${r.day}
+        </span>
+      </div>
+
+      🕒 ${time}
+
+      ${next ? `<div class="next">${next}</div>` : ""}
+      ${suggest ? `<div class="suggest">${suggest}</div>` : ""}
+
+      <div>📍 ${r.details}</div>
+
+      <button onclick="setReminder('${r.route_name}','${time}')">
+        🔔 Reminder
+      </button>
+    </div>
+    `;
+  });
+}
+
+// filter
+function applyFilter(){
+  let val = document.getElementById("search").value.toLowerCase();
+
+  let filtered = allData.filter(r =>
+    (r.route_name.toLowerCase().includes(val) ||
+     r.details.toLowerCase().includes(val)) &&
+    (currentFilter==="All" || r.day===currentFilter)
+  );
+
+  showData(filtered);
+}
+
+// filter btn
+function setFilter(type){
+  currentFilter = type;
+
+  document.querySelectorAll(".filters button")
+    .forEach(b=>b.classList.remove("active"));
+
+  event.target.classList.add("active");
+
+  applyFilter();
+}
+
+// direction btn
+function setDirection(type){
+  direction = type;
+
+  document.getElementById("btnTo").classList.remove("active");
+  document.getElementById("btnFrom").classList.remove("active");
+
+  if(type==="to") btnTo.classList.add("active");
+  else btnFrom.classList.add("active");
+
+  applyFilter();
+}
+
+
+// ================= FACULTY =================
+function loadFaculty(){
+
+  fetch("api/faculty_routes.php")
+  .then(res => res.json())
+  .then(data => {
+
+    let html="";
+
+    data.forEach(r=>{
+      html += `
+      <div class="card">
+        <div class="route">${r.route_name}</div>
+        🕒 ${r.time}<br>
+        📍 ${r.details}
+      </div>`;
+    });
+
+    document.getElementById("facultyData").innerHTML = html;
+
+  });
+
+}
+
+</script>
+
+<script src="swipe-back.js"></script>
+</body>
+</html>

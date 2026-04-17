@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Online Users</title>
+
+<style>
+body{font-family:Arial;padding:20px;}
+
+.user{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:red;
+}
+
+.dot.online{
+  background:green;
+}
+</style>
+
+<script>
+let savedTheme = localStorage.getItem("theme") || "light";
+if(savedTheme === "dark"){
+  document.documentElement.classList.add("dark");
+}
+</script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#16a34a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+
+<body>
+
+<h2>👥 Users Status</h2>
+
+<div id="list"></div>
+
+<script>
+
+function loadUsers(){
+
+  fetch("api/get_online_users.php")
+  .then(res=>res.json())
+  .then(data=>{
+
+    let html="";
+
+    data.forEach(u=>{
+
+      html += `
+      <div class="user">
+        <div class="dot ${u.online==1?'online':''}"></div>
+        ${u.name}
+      </div>
+      `;
+
+    });
+
+    document.getElementById("list").innerHTML = html;
+
+  });
+}
+
+// 🔄 AUTO REFRESH
+setInterval(loadUsers,2000);
+
+loadUsers();
+
+</script>
+
+<script src="swipe-back.js"></script>
+</body>
+</html>

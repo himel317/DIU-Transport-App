@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIU Transport App</title>
+<script>
+  // Smart Routing based on session persistency
+  if (localStorage.getItem('admin_id')) {
+    window.location.replace('admin_dashboard.html');
+  } else if (localStorage.getItem('user_id') || localStorage.getItem('student_id')) {
+    window.location.replace('dashboard.html');
+  } else {
+    window.location.replace('login.html');
+  }
+</script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#16a34a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+</body>
+</html>
+

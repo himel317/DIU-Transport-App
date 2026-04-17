@@ -58,7 +58,11 @@ if(!$isValid){
 // 🔥 status check
 if($user['status'] == "approved"){
 
-    echo "success|" . $user['name'] . "|" . $user['student_id'] . "|" . $user['email'];
+    // 🟢 ADD: online status
+    mysqli_query($conn, "UPDATE users SET online=1 WHERE id=".$user['id']);
+
+    // 🔥 ADD: return ID also (important)
+    echo "success|" . $user['id'] . "|" . $user['name'] . "|" . $user['student_id'] . "|" . $user['email'];
 
 } 
 else if($user['status'] == "pending"){

@@ -1,0 +1,22 @@
+{
+  "name": "DIU Transport Smart System",
+  "short_name": "DIU Bus",
+  "description": "Smart transport system for DIU Students & Faculty",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#16a34a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/DIU_bus_icon.svg/512px-DIU_bus_icon.svg.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/DIU_bus_icon.svg/512px-DIU_bus_icon.svg.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -30,7 +30,10 @@ if(mysqli_num_rows($result) > 0){
     // 🔥 status check
     if($user['status'] == "approved"){
 
-        echo "success|" . $user['name'] . "|" . $user['student_id'] . "|" . $user['email'];
+        // 🟢 ADD: online status
+        mysqli_query($conn, "UPDATE users SET online=1 WHERE id=".$user['id']);
+
+        echo "success|" . $user['id'] . "|" . $user['name'] . "|" . $user['student_id'] . "|" . $user['email'];
 
     } 
     else if($user['status'] == "pending"){

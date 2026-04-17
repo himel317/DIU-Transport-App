@@ -71,7 +71,7 @@ try {
     $mail->addAddress($email, $name);
 
     $mail->isHTML(true);
-    $mail->Subject = '🔐 DIU Transport Password Reset OTP';
+    $mail->Subject = ' DIU Transport Password Reset OTP';
 
     // 🔥 PRO EMAIL TEMPLATE
     $mail->Body = "
